@@ -1,0 +1,325 @@
+@import "tailwindcss";
+@source "../src";
+.quick {
+  display: none;
+}
+@media (max-width: 1210px) {
+  .quick {
+    display: block;
+    margin: -6px 0 16px;
+    color: #174fbf;
+    font-weight: 600;
+  }
+}
+body {
+  background: #f4f6fa;
+  color: #17253c;
+  font:
+    14px/1.5 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+.wrap {
+  width: min(1320px, 94%);
+  margin: auto;
+}
+.panel {
+  background: white;
+  border: 1px solid #dfe5ee;
+  border-radius: 16px;
+  min-width: 0;
+}
+h2 {
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.4px;
+}
+.muted {
+  color: #57677e;
+  font-size: 13px;
+}
+:focus-visible {
+  outline: 3px solid #2462ed;
+  outline-offset: 2px;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.success,
+.pending {
+  font-size: 12px;
+  padding: 4px 8px;
+  line-height: 1.35;
+}
+.success {
+  color: #08724f;
+  background: #e6f8ef;
+}
+.pending {
+  color: #915008;
+  background: #fff4db;
+}
+.tag svg {
+  flex-shrink: 0;
+}
+.progress {
+  padding: 25px;
+}
+.progress ol {
+  display: flex;
+  margin: 0 0 23px;
+}
+.progress li {
+  flex: 1;
+  position: relative;
+  text-align: center;
+  color: #617189;
+  font-weight: 500;
+}
+.progress li > span {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 10px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #f1f4f9;
+  border: 1px solid #dee5ee;
+}
+.progress li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: calc(50% + 33px);
+  width: calc(100% - 66px);
+  height: 2px;
+  background: #e2e8f0;
+}
+.progress .current {
+  color: #1956ce;
+  font-weight: 650;
+}
+.progress .current > span {
+  background: #2262ed;
+  color: white;
+  box-shadow: 0 0 0 5px #eaf1ff;
+  border: none;
+}
+.progress .done {
+  color: #17253c;
+}
+.progress .done > span,
+.progress .done:after {
+  background: #159369 !important;
+  color: white;
+  border: none;
+}
+.layout {
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+.tabs button {
+  cursor: pointer;
+  padding: 15px 0 13px;
+  border-bottom: 3px solid transparent;
+  color: #52617a;
+  font-weight: 500;
+}
+.tabs button:hover,
+.tabs button[aria-pressed="true"] {
+  color: #1454d5;
+  border-color: #2462ee;
+}
+.tabs span {
+  background: #eff2f7;
+  font-size: 12px;
+  border-radius: 9px;
+  padding: 1px 6px;
+}
+.tabs button[aria-pressed="true"] span {
+  background: #e5efff;
+}
+table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  border-top: 1px solid #e7ebf1;
+  padding: 18px 9px;
+  text-align: left;
+  white-space: nowrap;
+}
+th {
+  padding-block: 11px;
+  background: #f8f9fc;
+  color: #52617a;
+  font-size: 12px;
+  font-weight: 600;
+}
+:is(td, th):first-child {
+  padding-left: 22px;
+}
+:is(td, th):last-child {
+  padding-right: 18px;
+  white-space: normal;
+  width: 1%;
+}
+:is(td, th):nth-child(2) {
+  white-space: normal;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+:is(td, th):is(:nth-child(4), :nth-child(5)) {
+  text-align: right;
+}
+:is(td, th):nth-child(6) {
+  white-space: normal;
+  min-width: 126px;
+  font-size: 13px;
+  color: #52617a;
+  text-align: center;
+}
+strong {
+  font-weight: 600;
+}
+@media (max-width: 1210px) {
+  .layout {
+    grid-template-columns: 100%;
+  }
+  aside {
+    order: -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+@media (max-width: 940px) {
+  aside {
+    grid-template-columns: 1fr 1fr;
+  }
+  .progress li {
+    font-size: 13px;
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 850px) {
+  table,
+  tbody {
+    display: block;
+  }
+  thead {
+    display: none;
+  }
+  tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid #dae1ed;
+    padding: 18px 22px;
+    gap: 12px;
+  }
+  tr td:nth-child(n) {
+    display: block;
+    width: auto;
+    border: 0;
+    text-align: left;
+    padding: 0;
+    white-space: normal;
+  }
+  tr td:first-child {
+    display: none;
+  }
+  td:nth-child(2),
+  td:last-child {
+    grid-column: 1/-1;
+  }
+  td[data-label]:before {
+    display: block;
+    content: attr(data-label);
+    font-size: 12px;
+    color: #586980;
+  }
+}
+@media (max-width: 700px) {
+  .wrap {
+    width: calc(100% - 24px);
+  }
+  header .wrap {
+    gap: 10px;
+  }
+  .buyer {
+    width: 100%;
+    font-size: 13px;
+  }
+  .buyer span {
+    padding: 5px;
+  }
+  .demo {
+    font-size: 12px;
+    padding: 7px;
+    gap: 4px;
+  }
+  .date {
+    width: 100%;
+    font-size: 13px;
+  }
+  .progress {
+    padding: 17px;
+  }
+  .progress ol {
+    display: grid;
+    gap: 15px;
+    margin-bottom: 16px;
+  }
+  .progress li {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 14px;
+  }
+  .progress li > span {
+    width: 31px;
+    height: 31px;
+    margin: 0;
+  }
+  .progress li svg {
+    width: 17px;
+  }
+  .progress li:not(:last-child):after {
+    left: 20px;
+    top: 33px;
+    width: 2px;
+    height: 11px;
+  }
+  .progress p {
+    font-size: 13px;
+    padding: 10px;
+    gap: 7px;
+  }
+  aside {
+    grid-template-columns: 1fr;
+  }
+  .tabs {
+    gap: 8px;
+    padding: 0 14px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+  }
+  .tabs button {
+    font-size: 12px;
+    padding: 5px 0;
+  }
+  tr {
+    padding: 16px;
+  }
+  .panel h2 {
+    padding-inline: 0;
+  }
+  .panel > h2.pt-5 {
+    padding-left: 16px;
+  }
+}
